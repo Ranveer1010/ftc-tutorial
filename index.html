@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FTC SDK Cheat Sheet</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.6;
+    }
+    header {
+      background: #161b22;
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 1px solid #30363d;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: #58a6ff;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 1rem;
+    }
+    details {
+      margin-bottom: 1rem;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: .5rem 1rem;
+    }
+    summary {
+      font-weight: bold;
+      cursor: pointer;
+      color: #58a6ff;
+    }
+    pre {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      padding: .75rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: .9rem;
+    }
+    code {
+      font-family: "Fira Code", monospace;
+    }
+    ul {
+      padding-left: 1.2rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: .8rem;
+      color: #8b949e;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FTC SDK Cheat Sheet</h1>
+    <p>For Java devs new to FTC</p>
+  </header>
+  <div class="container">
+
+    <details open>
+      <summary>Core FTC Classes & Concepts</summary>
+      <ul>
+        <li><code>OpMode</code> → base for all robot programs</li>
+        <li><code>LinearOpMode</code> → top-to-bottom, blocking style</li>
+        <li><code>hardwareMap</code> → links config names to hardware</li>
+        <li><code>Telemetry</code> → send data to Driver Station</li>
+        <li><code>ElapsedTime</code> → simple stopwatch</li>
+        <li><code>Gamepad</code> → controller inputs</li>
+        <li><code>@TeleOp</code> & <code>@Autonomous</code> → marks program type</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Hardware Classes</summary>
+      <ul>
+        <li><code>DcMotor</code> → <code>setPower()</code>, encoder modes</li>
+        <li><code>Servo</code> → <code>setPosition(0.0–1.0)</code></li>
+        <li><code>CRServo</code> → <code>setPower()</code> continuous rotation</li>
+        <li>Sensors: <code>TouchSensor</code>, <code>DistanceSensor</code>, <code>ColorSensor</code>, <code>IMU</code></li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Configuring Hardware</summary>
+<pre><code>DcMotor arm = hardwareMap.get(DcMotor.class, "arm_motor");
+Servo claw = hardwareMap.get(Servo.class, "claw_servo");
+
+arm.setDirection(DcMotor.Direction.FORWARD);
+arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+</code></pre>
+    </details>
+
+    <details>
+      <summary>Basic Actions</summary>
+<pre><code>// Motor forward 1s
+motor.setPower(0.5);
+sleep(1000);
+motor.setPower(0);
+
+// Servo open/close
+claw.setPosition(1.0); // open
+claw.setPosition(0.0); // closed
+
+// Touch sensor
+if (touch.isPressed()) {
+  telemetry.addData("Touch", "Pressed");
+}
+</code></pre>
+    </details>
+
+    <details>
+      <summary>Minimal TeleOp</summary>
+<pre><code>@TeleOp
+public class BasicTeleOp extends LinearOpMode {
+  DcMotor leftDrive, rightDrive;
+
+  public void runOpMode() {
+    leftDrive = hardwareMap.get(DcMotor.class, "left_drive");
+    rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
+
+    waitForStart();
+
+    while (opModeIsActive()) {
+      double drive = -gamepad1.left_stick_y;
+      double turn  = gamepad1.right_stick_x;
+      leftDrive.setPower(drive + turn);
+      rightDrive.setPower(drive - turn);
+    }
+  }
+}
+</code></pre>
+    </details>
+
+    <details>
+      <summary>Simple Autonomous</summary>
+<pre><code>@Autonomous
+public class DriveForwardAuto extends LinearOpMode {
+  DcMotor leftDrive, rightDrive;
+
+  public void runOpMode() {
+    leftDrive = hardwareMap.get(DcMotor.class, "left_drive");
+    rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
+
+    waitForStart();
+
+    leftDrive.setPower(0.5);
+    rightDrive.setPower(0.5);
+    sleep(1000);
+    leftDrive.setPower(0);
+    rightDrive.setPower(0);
+  }
+}
+</code></pre>
+    </details>
+
+  </div>
+  <footer>
+    FTC SDK Cheat Sheet • Mobile Friendly
+  </footer>
+</body>
+</html>
