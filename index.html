@@ -1,173 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FTC SDK Cheat Sheet</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Roboto, sans-serif;
-      background: #0d1117;
-      color: #e6edf3;
-      line-height: 1.6;
-    }
-    header {
-      background: #161b22;
-      padding: 1rem;
-      text-align: center;
-      border-bottom: 1px solid #30363d;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 1.4rem;
-      color: #58a6ff;
-    }
-    .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 1rem;
-    }
-    details {
-      margin-bottom: 1rem;
-      background: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      padding: .5rem 1rem;
-    }
-    summary {
-      font-weight: bold;
-      cursor: pointer;
-      color: #58a6ff;
-    }
-    pre {
-      background: #0d1117;
-      border: 1px solid #30363d;
-      padding: .75rem;
-      border-radius: 6px;
-      overflow-x: auto;
-      font-size: .9rem;
-    }
-    code {
-      font-family: "Fira Code", monospace;
-    }
-    ul {
-      padding-left: 1.2rem;
-    }
-    footer {
-      text-align: center;
-      padding: 1rem;
-      font-size: .8rem;
-      color: #8b949e;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha Intelligence • Team 15337</title>
+<style>
+  :root {
+    --bg: #0f0f0f; /* obsidian black */
+    --card: #1a1a1a;
+    --text-light: #eee;
+    --text-mid: #bbb;
+    --accent: #d32f2f; /* deep red */
+    --accent-glow: #ff4f4f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; transition: 0.3s; }
+  a:hover { color: var(--accent-glow); }
+
+  header {
+    background: #0b0b0b;
+    padding: 3rem 1rem 2rem;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+  header h1 {
+    font-size: 3rem;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent-glow);
+  }
+  header .sub {
+    font-size: 1.2rem;
+    color: var(--text-mid);
+    margin-top: 0.5rem;
+  }
+  nav { margin-top: 1.5rem; }
+  nav a { margin: 0 1rem; font-weight: 600; }
+  nav a:hover { text-shadow: 0 0 5px var(--accent-glow); }
+
+  .hero {
+    position: relative;
+    background: url('https://www.issaquahreporter.com/wp-content/uploads/2023/03/Alpha-Intelligence-Team-15337.jpg') center/cover no-repeat;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .hero::after {
+    content:'';
+    position: absolute;
+    inset:0;
+    background: rgba(0,0,0,0.6);
+  }
+  .hero-content {
+    position: relative;
+    z-index:1;
+    color:#fff;
+    max-width: 800px;
+  }
+  .hero h2 { font-size: 2.2rem; margin-bottom: 0.5rem; text-shadow: 0 0 10px var(--accent-glow); }
+  .hero p { font-size: 1.1rem; color: var(--text-mid); }
+
+  section {
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+  }
+  section h2 {
+    color: var(--accent);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    text-shadow: 0 0 5px var(--accent-glow);
+  }
+  .about p { margin-bottom: 1rem; }
+
+  .mentor-statement {
+    margin-top: 1rem;
+    font-style: italic;
+    text-align: center;
+    color: var(--accent-glow);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 1rem;
+  }
+  .gallery img {
+    width: 100%;
+    border-radius: 12px;
+    border: 2px solid var(--accent);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--accent-glow);
+  }
+
+  .contact { text-align: center; }
+  .contact a { font-weight: 600; }
+  footer {
+    background: #0b0b0b;
+    color: #888;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+    border-top: 1px solid #222;
+  }
+
+  /* smooth scroll */
+  html { scroll-behavior: smooth; }
+</style>
 </head>
 <body>
-  <header>
-    <h1>FTC SDK Cheat Sheet</h1>
-    <p>For Java devs new to FTC</p>
-  </header>
-  <div class="container">
 
-    <details open>
-      <summary>Core FTC Classes & Concepts</summary>
-      <ul>
-        <li><code>OpMode</code> → base for all robot programs</li>
-        <li><code>LinearOpMode</code> → top-to-bottom, blocking style</li>
-        <li><code>hardwareMap</code> → links config names to hardware</li>
-        <li><code>Telemetry</code> → send data to Driver Station</li>
-        <li><code>ElapsedTime</code> → simple stopwatch</li>
-        <li><code>Gamepad</code> → controller inputs</li>
-        <li><code>@TeleOp</code> & <code>@Autonomous</code> → marks program type</li>
-      </ul>
-    </details>
+<header>
+  <h1>Alpha Intelligence</h1>
+  <div class="sub">FTC • Team 15337</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-    <details>
-      <summary>Hardware Classes</summary>
-      <ul>
-        <li><code>DcMotor</code> → <code>setPower()</code>, encoder modes</li>
-        <li><code>Servo</code> → <code>setPosition(0.0–1.0)</code></li>
-        <li><code>CRServo</code> → <code>setPower()</code> continuous rotation</li>
-        <li>Sensors: <code>TouchSensor</code>, <code>DistanceSensor</code>, <code>ColorSensor</code>, <code>IMU</code></li>
-      </ul>
-    </details>
-
-    <details>
-      <summary>Configuring Hardware</summary>
-<pre><code>DcMotor arm = hardwareMap.get(DcMotor.class, "arm_motor");
-Servo claw = hardwareMap.get(Servo.class, "claw_servo");
-
-arm.setDirection(DcMotor.Direction.FORWARD);
-arm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-</code></pre>
-    </details>
-
-    <details>
-      <summary>Basic Actions</summary>
-<pre><code>// Motor forward 1s
-motor.setPower(0.5);
-sleep(1000);
-motor.setPower(0);
-
-// Servo open/close
-claw.setPosition(1.0); // open
-claw.setPosition(0.0); // closed
-
-// Touch sensor
-if (touch.isPressed()) {
-  telemetry.addData("Touch", "Pressed");
-}
-</code></pre>
-    </details>
-
-    <details>
-      <summary>Minimal TeleOp</summary>
-<pre><code>@TeleOp
-public class BasicTeleOp extends LinearOpMode {
-  DcMotor leftDrive, rightDrive;
-
-  public void runOpMode() {
-    leftDrive = hardwareMap.get(DcMotor.class, "left_drive");
-    rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
-
-    waitForStart();
-
-    while (opModeIsActive()) {
-      double drive = -gamepad1.left_stick_y;
-      double turn  = gamepad1.right_stick_x;
-      leftDrive.setPower(drive + turn);
-      rightDrive.setPower(drive - turn);
-    }
-  }
-}
-</code></pre>
-    </details>
-
-    <details>
-      <summary>Simple Autonomous</summary>
-<pre><code>@Autonomous
-public class DriveForwardAuto extends LinearOpMode {
-  DcMotor leftDrive, rightDrive;
-
-  public void runOpMode() {
-    leftDrive = hardwareMap.get(DcMotor.class, "left_drive");
-    rightDrive = hardwareMap.get(DcMotor.class, "right_drive");
-
-    waitForStart();
-
-    leftDrive.setPower(0.5);
-    rightDrive.setPower(0.5);
-    sleep(1000);
-    leftDrive.setPower(0);
-    rightDrive.setPower(0);
-  }
-}
-</code></pre>
-    </details>
-
+<div class="hero">
+  <div class="hero-content">
+    <h2>Beaver Lake Middle School Robotics</h2>
+    <p>Mentored by <strong>Future Martians (FRC 9023)</strong> | Proudly guiding FLL teams in our community</p>
   </div>
-  <footer>
-    FTC SDK Cheat Sheet • Mobile Friendly
-  </footer>
+</div>
+
+<section id="about" class="about">
+  <h2>About Alpha Intelligence</h2>
+  <p>We are <strong>Alpha Intelligence, Team 15337</strong>, from Beaver Lake Middle School in Issaquah, WA. We compete in FIRST Tech Challenge (FTC), designing, building, and programming robots each season.</p>
+  <p>We mentor several FIRST LEGO League (FLL) teams in our community, teaching robotics, teamwork, and coding skills to younger students.</p>
+  <p class="mentor-statement">Our mentor: <strong>Future Martians (FRC 9023)</strong> — a community FRC team supporting us with coaching, resources, and collaboration.</p>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="https://ftcscout.org/teams/15337/logo.png" alt="Alpha Intelligence logo">
+    <img src="https://www.issaquahreporter.com/wp-content/uploads/2023/03/Alpha-Intelligence-Competition.jpg" alt="Alpha Intelligence robot action">
+    <img src="https://www.issaquahreporter.com/wp-content/uploads/2023/03/Alpha-Intelligence-Team-15337.jpg" alt="Alpha Intelligence team photo">
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <p>Email: <a href="mailto:alpha15337@example.com">alpha15337@example.com</a></p>
+</section>
+
+<footer>
+  © 2025 BLMS Robotics Team
+</footer>
+
 </body>
 </html>
